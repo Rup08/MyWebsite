@@ -1,0 +1,203 @@
+/* src/index.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@800;900&display=swap');
+
+:root {
+  /* Golden Hour Cinematic Theme */
+  --bg-color: #0f0f0f;         
+  --card-bg: #1a1a1a;          
+  --primary-accent: #d19a7b;   
+  --secondary-accent: #a37257; 
+  --text-main: #eaddcb;        
+  --text-muted: #a8a8a8;       
+  --transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; 
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========================================= */
+/* --- Global Interactive Blobs (6 Layers) - */
+/* ========================================= */
+.global-background-effects {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;     
+  pointer-events: none; 
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform; 
+}
+
+/* Mid-ground Layer */
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--primary-accent);
+  top: -10%;
+  right: -5%;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: #6366f1; 
+  bottom: -10%;
+  left: -5%;
+}
+
+.blob-3 {
+  width: 250px;
+  height: 250px;
+  background: var(--primary-accent);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Foreground & Deep Background Layer */
+.blob-4 {
+  width: 150px; 
+  height: 150px;
+  background: #ff8353; 
+  top: 20%;
+  left: 10%;
+  opacity: 0.1; 
+  filter: blur(60px);
+}
+
+.blob-5 {
+  width: 600px; 
+  height: 600px;
+  background: var(--secondary-accent);
+  bottom: -20%;
+  right: -10%;
+  opacity: 0.08; 
+  filter: blur(120px);
+}
+
+.blob-6 {
+  width: 200px;
+  height: 200px;
+  background: #6366f1; 
+  top: 60%;
+  right: 15%;
+  opacity: 0.12;
+  filter: blur(70px);
+}
+
+/* ========================================= */
+/* --- Section Layout ---                    */
+/* ========================================= */
+section {
+  padding: 80px 10%;
+  min-height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+/* ========================================= */
+/* --- Form & Buttons (Global) ---           */
+/* ========================================= */
+input, textarea {
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #333;
+  background: var(--bg-color);
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--primary-accent);
+}
+
+.btn-primary, button {
+  padding: 14px 32px;
+  background: var(--primary-accent);
+  color: #2b1f1a;
+  border: 2px solid var(--secondary-accent);
+  border-radius: 6px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 2px solid var(--secondary-accent);
+}
+
+button:hover, .btn-primary:hover {
+  background: var(--secondary-accent);
+  color: white;
+}
+
+.footer {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(234, 221, 203, 0.05);
+  background-color: var(--bg-color);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  h2 { font-size: 2.5rem; }
+  section { padding: 80px 5%; }
+}
+
+/* ========================================= */
+/* --- Scroll Reveal Animations ---          */
+/* ========================================= */
+.hidden-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: opacity, transform;
+}
+
+.hidden-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}

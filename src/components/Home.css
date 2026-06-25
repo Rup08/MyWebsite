@@ -1,0 +1,160 @@
+/* src/components/Home.css */
+
+.home-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  padding: 0 10%; 
+  background: linear-gradient(
+                to bottom, 
+                rgba(15, 15, 15, 0.4) 0%, 
+                rgba(15, 15, 15, 0.8) 80%, 
+                rgba(15, 15, 15, 1) 100%
+              ),
+              url('images/hero-bg.png') center/cover no-repeat;
+  position: relative;
+  overflow: hidden; 
+}
+
+/* --- The Ambient Glow Effect --- */
+.ambient-glow {
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(circle, rgba(209, 154, 123, 0.12) 0%, rgba(15, 15, 15, 0) 75%);
+  border-radius: 50%;
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none; 
+  animation: breathe 10s infinite alternate ease-in-out;
+}
+
+@keyframes breathe {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  100% { transform: translate(-48%, -52%) scale(1.1); opacity: 1; }
+}
+
+/* --- Content Setup --- */
+.home-content {
+  width: 100%;
+  max-width: 1000px; 
+  z-index: 2; 
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  text-align: left;
+  gap: 1.5rem;
+}
+
+/* --- Animations --- */
+.home-content > * {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.home-greeting { animation-delay: 0.15s; }
+.home-dynamic-wrapper { animation-delay: 0.3s; }
+.home-objective { animation-delay: 0.45s; }
+.home-btn { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-greeting {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--primary-accent);
+  margin-bottom: -0.5rem;
+}
+
+.home-dynamic-wrapper {
+  min-height: 5.5rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.home-dynamic-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; 
+  font-size: 4rem;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #ffffff 30%, var(--primary-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 4px;
+  height: 3.2rem;
+  background-color: var(--primary-accent);
+  margin-left: 12px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.home-objective {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--text-muted); 
+  line-height: 1.8; 
+  max-width: 680px;
+  margin-bottom: 1rem;
+}
+
+.home-btn {
+  background: transparent;
+  color: var(--primary-accent); 
+  border: 1px solid var(--primary-accent);
+  font-family: 'Montserrat', sans-serif; 
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 0 rgba(209, 154, 123, 0);
+}
+
+.home-btn:hover {
+  background: var(--primary-accent);
+  color: #0f0f0f;
+  box-shadow: 0 10px 25px rgba(209, 154, 123, 0.25), 
+              0 0 15px rgba(209, 154, 123, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .home-section {
+    padding: 0 6%;
+  }
+  .home-content {
+    gap: 1.2rem;
+  }
+  .home-greeting { font-size: 1.4rem; }
+  .home-dynamic-title { font-size: 2.2rem; }
+  .cursor { height: 1.8rem; margin-left: 6px; }
+  .home-dynamic-wrapper { min-height: 5.5rem; }
+  .home-objective { font-size: 0.95rem; }
+  .home-btn { width: 100%; text-align: center; } 
+}

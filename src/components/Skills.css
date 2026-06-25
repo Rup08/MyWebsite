@@ -1,0 +1,114 @@
+/* src/components/Skills.css */
+
+.skills-section {
+  background-color: transparent;
+}
+
+.skills-header {
+  margin-bottom: 4rem;
+}
+
+.skills-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.2rem;
+}
+
+/* --- Category Cards --- */
+.skill-category {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-category::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(209, 154, 123, 0.03), transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.skill-category:hover {
+  border-color: rgba(209, 154, 123, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+              0 0 30px rgba(209, 154, 123, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-8px);
+}
+
+.category-header h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 2;
+}
+
+/* --- The Skill Tags --- */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  z-index: 2;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: default;
+}
+
+/* When you hover over the whole card, the tags light up slightly */
+.skill-category:hover .tag {
+  border-color: rgba(209, 154, 123, 0.25);
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* When you hover over a specific tag, it highlights fully */
+.tag:hover {
+  background: var(--primary-accent) !important;
+  color: #0f0f0f !important;
+  border-color: var(--primary-accent) !important;
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 5px 15px rgba(209, 154, 123, 0.3);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .skill-category {
+    padding: 2rem 1.5rem;
+  }
+}

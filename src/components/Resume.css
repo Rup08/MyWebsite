@@ -1,0 +1,148 @@
+/* src/components/Resume.css */
+
+.resume-section {
+  background-color: transparent; 
+}
+
+.resume-header {
+  margin-bottom: 4rem;
+}
+
+.resume-subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.resume-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* --- The Timeline --- */
+.timeline {
+  position: relative;
+  border-left: 2px solid rgba(255, 255, 255, 0.05);
+  padding-left: 3rem;
+  margin-bottom: 4rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* The Glowing Dot */
+.timeline-dot {
+  position: absolute;
+  left: -3.55rem; /* Aligns perfectly over the border */
+  top: 0;
+  width: 18px;
+  height: 18px;
+  background-color: var(--bg-color);
+  border: 3px solid var(--primary-accent);
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 0 rgba(209, 154, 123, 0);
+}
+
+.timeline-item:hover .timeline-dot {
+  background-color: var(--primary-accent);
+  box-shadow: 0 0 15px var(--primary-accent), 0 0 5px rgba(209, 154, 123, 0.5);
+  transform: scale(1.2);
+}
+
+/* Typography inside the timeline */
+.timeline-date {
+  font-family: 'Bebas Neue', sans-serif;
+  color: var(--primary-accent);
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-box {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-box:hover {
+  border-color: rgba(209, 154, 123, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  transform: translateX(10px);
+}
+
+.timeline-box h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-box h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.timeline-box p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* --- Call To Action --- */
+.resume-cta {
+  text-align: center;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resume-cta p {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.download-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 14px 36px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  box-shadow: 0 15px 25px rgba(209, 154, 123, 0.3);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 2rem;
+  }
+  .timeline-dot {
+    left: -2.55rem;
+  }
+  .timeline-box {
+    padding: 1.8rem 1.4rem;
+  }
+  .timeline-box:hover {
+    transform: none; /* Disable transform animation on mobile to avoid layout shifts */
+  }
+}

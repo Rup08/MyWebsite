@@ -1,0 +1,107 @@
+/* src/components/Projects.css */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.2rem;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Subtle glow overlay on card */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(209, 154, 123, 0.05), transparent 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(209, 154, 123, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 
+              0 0 30px rgba(209, 154, 123, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.project-card .icon {
+  font-size: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(209, 154, 123, 0.08);
+  border: 1px solid rgba(209, 154, 123, 0.15);
+  margin-bottom: 1.5rem;
+  color: var(--primary-accent);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.project-card:hover .icon {
+  background: var(--primary-accent);
+  color: #1a1a1a;
+  box-shadow: 0 0 15px rgba(209, 154, 123, 0.4);
+}
+
+.project-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  z-index: 2;
+}
+
+.project-card p {
+  line-height: 1.7;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+.project-link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.project-card:hover .project-link {
+  color: #fff !important;
+}
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .project-card {
+    padding: 2rem 1.5rem;
+  }
+}
